@@ -1,34 +1,5 @@
 import { authHttpClient } from '@/core/http';
-
-// Tipos de ejemplo para libros
-interface Book {
-  id: string;
-  title: string;
-  author: string;
-  isbn: string;
-  available: boolean;
-  createdAt: string;
-  updatedAt: string;
-}
-
-interface BookListResponse {
-  data: Book[];
-  meta: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-    hasNextPage: boolean;
-    hasPreviousPage: boolean;
-  };
-}
-
-interface BookFilters {
-  page?: number;
-  limit?: number;
-  search?: string;
-  available?: boolean;
-}
+import type { Book, BookListResponse, BookFilters } from '@/types/book';
 
 export class BookService {
   // Endpoint base para libros
@@ -41,6 +12,8 @@ export class BookService {
     if (filters.limit) params.append('limit', filters.limit.toString());
     if (filters.search) params.append('search', filters.search);
     if (filters.available !== undefined) params.append('available', filters.available.toString());
+    if (filters.author) params.append('author', filters.author);
+    if (filters.category) params.append('category', filters.category);
 
     const response = await authHttpClient.get<BookListResponse>(
       `${this.BOOKS_ENDPOINT}?${params.toString()}`
