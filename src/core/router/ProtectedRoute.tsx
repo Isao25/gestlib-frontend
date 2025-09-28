@@ -37,7 +37,7 @@ export const PublicRoute = ({ children }: PublicRouteProps) => {
 
   // Solo después de inicializar, verificar si está autenticado
   if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/books" replace />;
   }
 
   return <>{children}</>;
