@@ -231,8 +231,8 @@ export const AdminLoansPage = () => {
                   <DataTablePagination
                     currentPage={pagination.page}
                     totalPages={pagination.totalPages}
-                    hasNextPage={pagination.hasNext}
-                    hasPreviousPage={pagination.hasPrev}
+                    hasNextPage={pagination.hasNextPage}
+                    hasPreviousPage={pagination.hasPreviousPage}
                     onPageChange={handlePageChange}
                   />
                 </div>

@@ -18,13 +18,13 @@ export interface Loan {
 
 export interface LoanListResponse {
   data: Loan[];
-  pagination: {
+  meta: {
     page: number;
     limit: number;
     total: number;
     totalPages: number;
-    hasNext: boolean;
-    hasPrev: boolean;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
   };
 }
 

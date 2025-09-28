@@ -44,4 +44,19 @@ export class LoanService {
   static async deleteLoan(id: string): Promise<void> {
     await authHttpClient.delete(`${this.LOANS_ENDPOINT}/${id}`);
   }
+
+  static async getLoansByUserId(userId: string, filters: Omit<LoanFilters, 'userId'> = {}): Promise<LoanListResponse> {
+    const params = new URLSearchParams();
+    
+    if (filters.page) params.append('page', filters.page.toString());
+    if (filters.limit) params.append('limit', filters.limit.toString());
+    if (filters.search) params.append('search', filters.search);
+    if (filters.status) params.append('status', filters.status);
+    if (filters.bookId) params.append('bookId', filters.bookId);
+
+    const response = await authHttpClient.get<LoanListResponse>(
+      `${this.LOANS_ENDPOINT}/user/${userId}?${params.toString()}`
+    );
+    return response.data;
+  }
 }

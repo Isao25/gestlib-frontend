@@ -6,7 +6,7 @@ interface UseLoansReturn {
   loans: Loan[];
   loading: boolean;
   error: string | null;
-  pagination: LoanListResponse['pagination'] | null;
+  pagination: LoanListResponse['meta'] | null;
   filters: LoanFilters;
   setFilters: (filters: LoanFilters) => void;
   refetch: () => Promise<void>;
@@ -16,7 +16,7 @@ export const useLoans = (initialFilters: LoanFilters = {}): UseLoansReturn => {
   const [loans, setLoans] = useState<Loan[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [pagination, setPagination] = useState<LoanListResponse['pagination'] | null>(null);
+  const [pagination, setPagination] = useState<LoanListResponse['meta'] | null>(null);
   const [filters, setFilters] = useState<LoanFilters>({
     page: 1,
     limit: 5,
@@ -30,7 +30,7 @@ export const useLoans = (initialFilters: LoanFilters = {}): UseLoansReturn => {
       
       const response = await LoanService.getLoans(filters);
       setLoans(response.data);
-      setPagination(response.pagination);
+      setPagination(response.meta);
     } catch (err) {
       console.error('Error fetching loans:', err);
       setError(err instanceof Error ? err.message : 'Error al cargar préstamos');
