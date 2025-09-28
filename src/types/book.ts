@@ -15,13 +15,13 @@ export interface Book {
 
 export interface BookListResponse {
   data: Book[];
-  pagination: {
+  meta: {
     page: number;
     limit: number;
     total: number;
     totalPages: number;
-    hasNext: boolean;
-    hasPrev: boolean;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
   };
 }
 

@@ -30,13 +30,6 @@ export const iconMap = {
 export const menuItems: MenuItem[] = [
   // Items para usuarios normales
   {
-    id: "books",
-    label: "Libros",
-    icon: "book",
-    path: "/books",
-    permissions: ["user"]
-  },
-  {
     id: "profile",
     label: "Perfil",
     icon: "user",
@@ -70,8 +63,8 @@ export const menuItems: MenuItem[] = [
     id: "admin-books",
     label: "Libros",
     icon: "book-copy",
-    path: "/admin/books",
-    permissions: ["admin"]
+    path: "/books",
+    permissions: ["admin", "librarian","user"]
   },
   {
     id: "admin-users",

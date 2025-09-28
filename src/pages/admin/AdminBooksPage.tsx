@@ -13,17 +13,16 @@ export const AdminBooksPage = () => {
   const { books, loading, error, pagination, filters, setFilters } = useBooks();
   const [search, setSearch] = React.useState('');
 
+
+
   // Definir las columnas de la tabla
   const columns: Column<BookType>[] = [
     {
       key: 'title',
       header: 'Título',
       sortable: true,
-      render: (title, book) => (
-        <div>
-          <div className="font-medium">{title}</div>
-          <div className="text-sm text-muted-foreground">{book.isbn}</div>
-        </div>
+      render: (title) => (
+        <div className="font-medium">{title}</div>
       )
     },
     {
@@ -47,7 +46,7 @@ export const AdminBooksPage = () => {
       header: 'Disponibles',
       sortable: true,
       render: (availableCopies, book) => (
-        <div className="text-center">
+        <div>
           <div className="font-medium">{availableCopies}</div>
           <div className="text-xs text-muted-foreground">de {book.totalCopies}</div>
         </div>
@@ -126,9 +125,6 @@ export const AdminBooksPage = () => {
 
       {/* Books Table */}
       <Card>
-        <CardHeader>
-          <CardTitle>Catálogo de Libros</CardTitle>
-        </CardHeader>
         <CardContent className="p-0">
           {error ? (
             <div className="p-4">
@@ -147,13 +143,13 @@ export const AdminBooksPage = () => {
                 onRowClick={(book) => console.log('Book clicked:', book)}
               />
               
-              {pagination && pagination.totalPages > 1 && (
+              {pagination && (
                 <div className="border-t p-4">
                   <DataTablePagination
                     currentPage={pagination.page}
                     totalPages={pagination.totalPages}
-                    hasNextPage={pagination.hasNext}
-                    hasPreviousPage={pagination.hasPrev}
+                    hasNextPage={pagination.hasNextPage}
+                    hasPreviousPage={pagination.hasPreviousPage}
                     onPageChange={handlePageChange}
                   />
                 </div>

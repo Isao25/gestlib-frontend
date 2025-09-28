@@ -19,7 +19,7 @@ export const useUsers = (initialFilters: UserFilters = {}): UseUsersReturn => {
   const [meta, setMeta] = useState<UserListResponse['meta'] | null>(null);
   const [filters, setFilters] = useState<UserFilters>({
     page: 1,
-    limit: 10,
+    limit: 5,
     ...initialFilters
   });
 

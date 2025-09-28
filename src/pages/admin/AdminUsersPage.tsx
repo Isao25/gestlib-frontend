@@ -129,9 +129,6 @@ export const AdminUsersPage = () => {
 
       {/* Users Table */}
       <Card>
-        <CardHeader>
-          <CardTitle>Lista de Usuarios</CardTitle>
-        </CardHeader>
         <CardContent className="p-0">
           {error ? (
             <div className="p-4">
@@ -150,7 +147,7 @@ export const AdminUsersPage = () => {
                 onRowClick={(user) => console.log('User clicked:', user)}
               />
               
-              {meta && meta.totalPages > 1 && (
+              {meta && (
                 <div className="border-t p-4">
                   <DataTablePagination
                     currentPage={meta.page}

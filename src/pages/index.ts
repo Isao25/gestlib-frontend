@@ -1,5 +1,4 @@
 // Páginas principales
-export { BooksPage } from './BooksPage';
 export { ProfilePage } from './ProfilePage';
 export { MyLoansPage } from './MyLoansPage';
 export { CartPage } from './CartPage';
