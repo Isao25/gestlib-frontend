@@ -15,6 +15,7 @@ interface AuthActions {
 
 type AuthStore = AuthState & AuthActions & {
   error: string | null;
+  isInitialized: boolean;
 };
 
 export const useAuthStore = create<AuthStore>((set) => {
@@ -33,7 +34,8 @@ export const useAuthStore = create<AuthStore>((set) => {
     user: null,
     token: null,
     isAuthenticated: false,
-    isLoading: false,
+    isLoading: true, // Iniciamos en loading hasta que se verifique la sesión
+    isInitialized: false,
     error: null,
 
     // Acciones
@@ -81,6 +83,8 @@ export const useAuthStore = create<AuthStore>((set) => {
         user: session.user,
         token: session.token,
         isAuthenticated: session.isAuthenticated,
+        isLoading: false,
+        isInitialized: true,
       });
     },
 
@@ -104,6 +108,7 @@ export const useAuth = () => {
     token: store.token,
     isAuthenticated: store.isAuthenticated,
     isLoading: store.isLoading,
+    isInitialized: store.isInitialized,
     error: store.error,
     
     // Acciones
