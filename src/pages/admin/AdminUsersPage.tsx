@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users, Search, Plus, Filter } from 'lucide-react';
+import { Users, Search, Filter } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -93,81 +93,14 @@ export const AdminUsersPage = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
-            <Users className="h-8 w-8 text-primary" />
-            Gestión de Usuarios
-          </h1>
-          <p className="text-muted-foreground mt-2">
-            Administrar usuarios del sistema bibliotecario
-          </p>
-        </div>
-        <Button className="flex items-center gap-2">
-          <Plus className="h-4 w-4" />
-          Nuevo Usuario
-        </Button>
-      </div>
-
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Usuarios</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{meta?.total || 0}</div>
-            <p className="text-xs text-muted-foreground">
-              usuarios registrados
-            </p>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Administradores</CardTitle>
-            <Badge variant="destructive" className="h-4 w-fit text-xs">Admin</Badge>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {users.filter(u => u.role === 'admin').length}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              con permisos de admin
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Bibliotecarios</CardTitle>
-            <Badge variant="default" className="h-4 w-fit text-xs">Lib</Badge>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {users.filter(u => u.role === 'librarian').length}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              bibliotecarios activos
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Usuarios Activos</CardTitle>
-            <Badge variant="default" className="h-4 w-fit text-xs">✓</Badge>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {users.filter(u => u.isActive).length}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              usuarios habilitados
-            </p>
-          </CardContent>
-        </Card>
+      <div>
+        <h1 className="text-3xl font-bold flex items-center gap-2">
+          <Users className="h-8 w-8 text-primary" />
+          Gestión de Usuarios
+        </h1>
+        <p className="text-muted-foreground mt-2">
+          Administrar usuarios del sistema bibliotecario
+        </p>
       </div>
 
       {/* Filters and Search */}
@@ -183,7 +116,7 @@ export const AdminUsersPage = () => {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Buscar por nombre, email o teléfono..."
+                placeholder="Buscar por nombre o email"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-9"
