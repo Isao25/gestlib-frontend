@@ -8,7 +8,6 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -65,15 +64,6 @@ export const AppSidebar = () => {
     );
   };
 
-  // Separar items por categoría
-  const userItems = menuItemsForRole.filter(item => 
-    !item.id.startsWith('admin-')
-  );
-  
-  const adminItems = menuItemsForRole.filter(item => 
-    item.id.startsWith('admin-')
-  );
-
   return (
     <Sidebar className="border-r border-slate-200/60 bg-white/95 backdrop-blur-sm">
       {/* Header minimalista */}
@@ -91,33 +81,13 @@ export const AppSidebar = () => {
       
       {/* Contenido del menú */}
       <SidebarContent className="bg-white px-4 py-6">
-        {/* Menú principal */}
-        {userItems.length > 0 && (
-          <SidebarGroup className="mb-8">
-            <SidebarGroupLabel className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">
-              Principal
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu className="space-y-1">
-                {userItems.map(renderMenuItem)}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        )}
-
-        {/* Menú de administración */}
-        {adminItems.length > 0 && (
-          <SidebarGroup>
-            <SidebarGroupLabel className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">
-              Administración
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu className="space-y-1">
-                {adminItems.map(renderMenuItem)}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        )}
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu className="space-y-1">
+              {menuItemsForRole.map(renderMenuItem)}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
       </SidebarContent>
 
       {/* Footer elegante */}
